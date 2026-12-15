@@ -4,7 +4,8 @@
 --
 -- Run this whole file once in Supabase -> SQL Editor.
 -- WARNING: it drops and recreates the 11 tables (all data is lost).
--- After this, run db/your_part.sql (your trigger), then `npm run seed`.
+-- After this, run db/your_part.sql (your trigger), then db/seed.sql
+-- (or `npm run seed`) for the demo data.
 -- =====================================================================
 
 -- Extensions used by the similarity engine
