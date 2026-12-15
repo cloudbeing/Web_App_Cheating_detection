@@ -47,7 +47,9 @@ Demo accounts (password `password123`):
 | `app/teacher`, `app/student`, `app/admin` | pages per role |
 | `components/` | attempt timer, quiz form, detection button, review buttons |
 
-## Deploying on Vercel
+## Deploying
+
+Live: https://verbatim-quiz.netlify.app (Netlify; Vercel works the same way)
 
 Import the GitHub repo, keep the defaults (Next.js), and add the two environment
 variables `DATABASE_URL` and `SESSION_SECRET` before the first deploy.
