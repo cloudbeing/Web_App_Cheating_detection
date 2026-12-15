@@ -59,10 +59,10 @@ The input and the exact return shape of each of our functions is written in the 
 3. [ ] Copy the Transaction pooler connection string (port 6543) into `.env.local` as `DATABASE_URL`, add `SESSION_SECRET`.
 4. [ ] `npm run seed`, then `npm run dev`. Log in as teacher@verbatim.test and student1@verbatim.test (password123).
 5. [x] Push to GitHub. Import the repo in Netlify (https://verbatim-quiz.netlify.app), add `DATABASE_URL` and `SESSION_SECRET`, deploy.
-6. [ ] Write the trigger in `db/your_part.sql`, run it in the SQL Editor.
-7. [ ] Write `submitAttempt`. Test: hand in once works, second time says "Already submitted".
-8. [ ] Write `runSimilarity`. Test: "Check for copying" shows pairs checked and flagged.
-9. [ ] Write `getFlaggedPairs` and `getPairComparison`. Test: the flagged list and the side by side page.
+6. [x] Write the trigger in `db/your_part.sql`, run it in the SQL Editor.
+7. [x] Write `submitAttempt`. Test: hand in once works, second time says "Already submitted".
+8. [x] Write `runSimilarity`. Test: "Check for copying" shows pairs checked and flagged.
+9. [x] Write `getFlaggedPairs` and `getPairComparison`. Test: the flagged list and the side by side page.
 10. [ ] Full test on the live URL:
     - student1 and student2 both attempt Quiz 1,
     - student2 copies student1's written answer, changing only capital letters,
@@ -73,6 +73,8 @@ The input and the exact return shape of each of our functions is written in the 
 11. [ ] Prepare viva answers (see below).
 
 ## Viva questions to prepare
+
+Answers and line-by-line explanations: [VIVA.md](VIVA.md)
 
 - Why is submission one transaction? What happens if the server crashes halfway?
 - How do you stop the same attempt being submitted twice at the same moment? (row lock, status check, unique constraint)
