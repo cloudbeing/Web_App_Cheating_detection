@@ -9,7 +9,7 @@ ERD: https://miro.com/app/board/uXjVEFKJayU=/
 - Develop the 3 proposed features with frontend, backend and database.
 - Frontend and backend may be vibe coded with an AI tool.
 - The database queries must be written and implemented by us.
-- All 3 features must work and be deployed on Vercel.
+- All 3 features must work and be deployed on Vercel (we used Netlify because the Vercel account had no free plan; confirm with the teacher).
 - The design must not look AI generated.
 
 ## The 3 features
@@ -54,16 +54,16 @@ The input and the exact return shape of each of our functions is written in the 
 
 ## Work steps
 
-1. [ ] `npm install` and `npm run build` pass.
-2. [ ] Create the Supabase project. Run `db/schema.sql` in the SQL Editor.
+1. [x] `npm install` and `npm run build` pass.
+2. [x] Create the Supabase project. Run `db/schema.sql` in the SQL Editor.
 3. [ ] Copy the Transaction pooler connection string (port 6543) into `.env.local` as `DATABASE_URL`, add `SESSION_SECRET`.
 4. [ ] `npm run seed`, then `npm run dev`. Log in as teacher@verbatim.test and student1@verbatim.test (password123).
-5. [ ] Push to GitHub. Import the repo in Vercel, add `DATABASE_URL` and `SESSION_SECRET`, deploy.
+5. [x] Push to GitHub. Import the repo in Netlify (https://verbatim-quiz.netlify.app), add `DATABASE_URL` and `SESSION_SECRET`, deploy.
 6. [ ] Write the trigger in `db/your_part.sql`, run it in the SQL Editor.
 7. [ ] Write `submitAttempt`. Test: hand in once works, second time says "Already submitted".
 8. [ ] Write `runSimilarity`. Test: "Check for copying" shows pairs checked and flagged.
 9. [ ] Write `getFlaggedPairs` and `getPairComparison`. Test: the flagged list and the side by side page.
-10. [ ] Full test on the Vercel URL:
+10. [ ] Full test on the live URL:
     - student1 and student2 both attempt Quiz 1,
     - student2 copies student1's written answer, changing only capital letters,
     - teacher presses "Check for copying",
