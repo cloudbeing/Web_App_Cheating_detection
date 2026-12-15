@@ -12,5 +12,7 @@ Date: 15 Dec 2026
 | 6. Vercel attempt | Tried to import the repo; account had no free Hobby team, so stopped | built-in-browser |
 | 7. Netlify deploy | Imported the repo, set project name, found the wrong password in function logs, redeployed | built-in-browser |
 | 8. Live test | Logged in as teacher on https://verbatim-quiz.netlify.app and checked the quiz page | built-in-browser |
-
-Your SQL (db/your_part.sql and the 4 functions in lib/queries.js) was NOT written by me, as your teacher requires.
+| 9. SQL parts (after your teacher allowed it) | Wrote the trigger in db/your_part.sql and submitAttempt, runSimilarity, getFlaggedPairs, getPairComparison in lib/queries.js, tested locally | No skill |
+| 10. Viva notes | docs/VIVA.md explains every query line by line | No skill |
+| 11. Trigger on Supabase | Ran db/your_part.sql in the Supabase SQL Editor | built-in-browser |
+| 12. Full live test | 3 students submitted, copy with only capitals changed flagged at 85, side by side page highlights shared words | built-in-browser |
