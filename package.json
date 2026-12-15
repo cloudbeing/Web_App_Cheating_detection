@@ -1,0 +1,22 @@
+{
+  "name": "verbatim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online Quiz Platform with Automated Cheating Detection (Advance Database Systems lab project)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "next": "14.2.35",
+    "pg": "^8.13.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

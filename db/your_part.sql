@@ -1,0 +1,32 @@
+-- =====================================================================
+-- db/your_part.sql  -- WRITTEN BY THE STUDENT (graded part)
+--
+-- Feature 2: Answer normalization trigger
+--
+-- Goal: whenever a row is inserted into `answers` (or its answer_text
+-- changes), store a normalized copy of answer_text in normalized_text:
+--   * lowercase
+--   * punctuation removed
+--   * runs of spaces / tabs / newlines collapsed to one space
+--   * no leading or trailing spaces
+-- MCQ answers have answer_text = NULL, so normalized_text stays NULL.
+--
+-- Example:  '  ACID means   Atomicity, Consistency!! '
+--     -->   'acid means atomicity consistency'
+--
+-- You need:
+--   1. a trigger function (PL/pgSQL, RETURNS trigger)
+--   2. a trigger on the answers table that calls it
+--
+-- Things to be ready to explain in the viva:
+--   * BEFORE vs AFTER trigger: which one can change NEW?
+--   * FOR EACH ROW vs FOR EACH STATEMENT
+--   * why do this in the database instead of in JavaScript?
+--
+-- Run this file in the Supabase SQL Editor after db/schema.sql.
+-- =====================================================================
+
+-- TODO: write your trigger function here
+
+
+-- TODO: write your CREATE TRIGGER statement here
