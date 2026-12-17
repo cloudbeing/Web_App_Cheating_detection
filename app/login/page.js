@@ -5,6 +5,7 @@ import { getSession } from '@/lib/session';
 import { homeFor } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Log in' };
 
 export default function LoginPage() {
   const session = getSession();
@@ -12,12 +13,11 @@ export default function LoginPage() {
   return (
     <Sheet>
       <h1>Log in</h1>
-      <p className="lead">Quizzes for Advance Database Systems. Answers are compared for copying after you hand in.</p>
-      <LoginForm />
-      <p className="hint demo">
-        Demo accounts: teacher@verbatim.test, student1@verbatim.test to student6@verbatim.test,
-        admin@verbatim.test. Password: password123
+      <p className="lead">
+        Quizzes for Advance Database Systems. After everyone hands in, the database compares every pair of
+        answer sheets and points the teacher to the ones that look copied.
       </p>
+      <LoginForm />
     </Sheet>
   );
 }

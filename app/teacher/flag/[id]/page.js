@@ -5,6 +5,9 @@ import Circled from '@/components/Circled';
 import TodoNote from '@/components/TodoNote';
 import Highlighted from '@/components/Highlighted';
 import ReviewButtons from '@/components/ReviewButtons';
+import AppealDecision from '@/components/AppealDecision';
+import { FlagStatus, AppealStatus } from '@/components/StatusWord';
+import { listAppealsForFlag } from '@/lib/appeals';
 import { requireRole, toId } from '@/lib/auth';
 import { getFlagQuizId, getQuizForStaff } from '@/lib/data';
 import { getPairComparison, TodoError } from '@/lib/queries';
@@ -12,6 +15,7 @@ import { sharedWords } from '@/lib/highlight';
 import { formatDuration, formatWhen } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Compare answers' };
 
 function Mark({ correct }) {
   if (correct === true) return <span className="tick">right</span>;
@@ -26,6 +30,7 @@ export default async function FlagPage({ params }) {
   const quiz = quizId && (await getQuizForStaff(quizId, session));
   if (!quiz) notFound();
 
+  const appeals = await listAppealsForFlag(flagId);
   let data = null;
   let todo = null;
   try {
@@ -51,13 +56,12 @@ export default async function FlagPage({ params }) {
     <Sheet session={session} links={[back]} wide>
       <div className="pair-head">
         <span className="mark mark-big"><Circled value={flag.overall_score} big /></span>
-        <p className="eyebrow">{flag.quiz_title}</p>
         <h1>{a.student_name} and {b.student_name}</h1>
         <p className="lead">
-          Text similarity {Number(flag.text_similarity).toFixed(2)}
+          {flag.quiz_title} · text similarity {Number(flag.text_similarity).toFixed(2)}
           {flag.levenshtein_distance !== null && flag.levenshtein_distance !== undefined && ` · edit distance ${flag.levenshtein_distance}`}
           {' '}· same wrong choices {flag.same_wrong_mcq} ·{' '}
-          <span className={`status status-${flag.status}`}>{flag.status}</span>
+          <FlagStatus status={flag.status} />
           {flag.reviewed_by_name && ` by ${flag.reviewed_by_name}, ${formatWhen(flag.reviewed_at)}`}
         </p>
       </div>
@@ -112,9 +116,28 @@ export default async function FlagPage({ params }) {
         })}
       </ol>
 
+      {appeals.length > 0 && (
+        <section className="block" aria-labelledby="appeals-h">
+          <h2 id="appeals-h">Student challenges</h2>
+          {appeals.map((ap) => (
+            <div key={ap.id} className="appeal">
+              <p>
+                <strong>{ap.student_name}</strong> · <AppealStatus status={ap.status} /> · sent {formatWhen(ap.created_at)}
+                {ap.decided_by_name && `, decided by ${ap.decided_by_name} ${formatWhen(ap.decided_at)}`}
+              </p>
+              <blockquote className="student-note">{ap.reason}</blockquote>
+              {ap.response && <blockquote className="teacher-note">Your reply: {ap.response}</blockquote>}
+              {ap.status === 'open' && <AppealDecision appealId={ap.id} />}
+            </div>
+          ))}
+        </section>
+      )}
+
       <section className="block">
         <h2>Your decision</h2>
-        {flag.note && <p>Note: {flag.note}</p>}
+        {flag.status === 'pending' && (
+          <p className="hint">If you confirm, both students see the decision and can challenge it.</p>
+        )}
         <ReviewButtons flagId={flag.id} status={flag.status} note={flag.note} />
         <p className="hint"><Link href={`/teacher/quiz/${quiz.id}`}>Back to the quiz</Link></p>
       </section>

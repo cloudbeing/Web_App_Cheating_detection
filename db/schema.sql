@@ -1,9 +1,9 @@
 -- =====================================================================
--- Verbatim: Online Quiz Platform with Automated Cheating Detection
+-- Cheatchecker: Online Quiz Platform with Automated Cheating Detection
 -- Advance Database Systems, UMT Lahore
 --
 -- Run this whole file once in Supabase -> SQL Editor.
--- WARNING: it drops and recreates the 11 tables (all data is lost).
+-- WARNING: it drops and recreates the 12 tables (all data is lost).
 -- After this, run db/your_part.sql (your trigger), then db/seed.sql
 -- (or `npm run seed`) for the demo data.
 -- =====================================================================
@@ -12,7 +12,7 @@
 create extension if not exists pg_trgm;        -- similarity(), %, gin_trgm_ops
 create extension if not exists fuzzystrmatch;  -- levenshtein()
 
-drop table if exists audit_log, flags, similarity_results, answers, attempts,
+drop table if exists appeals, audit_log, flags, similarity_results, answers, attempts,
   options, questions, quizzes, enrollments, courses, users cascade;
 
 -- 1. users: teachers, students and department / exam admins
@@ -149,6 +149,22 @@ create table audit_log (
   created_at  timestamptz not null default now()
 );
 
+-- 12. appeals: a student challenges a confirmed copying decision
+create table appeals (
+  id           integer generated always as identity primary key,
+  flag_id      integer not null references flags(id) on delete cascade,
+  student_id   integer not null references users(id) on delete cascade,
+  reason       text not null check (char_length(btrim(reason)) between 20 and 2000),
+  status       text not null default 'open'
+                 check (status in ('open', 'accepted', 'rejected')),
+  response     text,                                   -- teacher's reply
+  decided_by   integer references users(id),
+  decided_at   timestamptz,
+  created_at   timestamptz not null default now(),
+  unique (flag_id, student_id),                        -- one challenge per student per flag
+  check ((status = 'open') = (decided_at is null))
+);
+
 -- Indexes
 create index answers_normalized_trgm_idx on answers using gin (normalized_text gin_trgm_ops);
 create index answers_question_idx        on answers (question_id);
@@ -156,4 +172,6 @@ create index attempts_quiz_idx           on attempts (quiz_id);
 create index enrollments_student_idx     on enrollments (student_id);
 create index similarity_quiz_idx         on similarity_results (quiz_id);
 create index flags_quiz_status_idx       on flags (quiz_id, status);
+create index appeals_flag_idx            on appeals (flag_id);
+create index appeals_student_idx         on appeals (student_id);
 create index audit_created_idx           on audit_log (created_at desc);

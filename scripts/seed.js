@@ -31,14 +31,14 @@ function connectionConfig() {
 }
 
 const users = [
-  { email: 'teacher@verbatim.test', name: 'Sana Malik', role: 'teacher' },
-  { email: 'admin@verbatim.test', name: 'Exam Office', role: 'admin' },
-  { email: 'student1@verbatim.test', name: 'Ali Raza', role: 'student' },
-  { email: 'student2@verbatim.test', name: 'Fatima Noor', role: 'student' },
-  { email: 'student3@verbatim.test', name: 'Hamza Iqbal', role: 'student' },
-  { email: 'student4@verbatim.test', name: 'Zainab Tariq', role: 'student' },
-  { email: 'student5@verbatim.test', name: 'Usman Shah', role: 'student' },
-  { email: 'student6@verbatim.test', name: 'Mariam Aslam', role: 'student' },
+  { email: 'teacher@cheatchecker.test', name: 'Sana Malik', role: 'teacher' },
+  { email: 'admin@cheatchecker.test', name: 'Exam Office', role: 'admin' },
+  { email: 'student1@cheatchecker.test', name: 'Ali Raza', role: 'student' },
+  { email: 'student2@cheatchecker.test', name: 'Fatima Noor', role: 'student' },
+  { email: 'student3@cheatchecker.test', name: 'Hamza Iqbal', role: 'student' },
+  { email: 'student4@cheatchecker.test', name: 'Zainab Tariq', role: 'student' },
+  { email: 'student5@cheatchecker.test', name: 'Usman Shah', role: 'student' },
+  { email: 'student6@cheatchecker.test', name: 'Mariam Aslam', role: 'student' },
 ];
 
 const questions = [
@@ -81,7 +81,7 @@ async function main() {
   console.log('Connected. Seeding...');
   try {
     await client.query('begin');
-    await client.query(`truncate audit_log, flags, similarity_results, answers, attempts, options,
+    await client.query(`truncate appeals, audit_log, flags, similarity_results, answers, attempts, options,
       questions, quizzes, enrollments, courses, users restart identity cascade`);
 
     const hash = hashPassword(PASSWORD);
@@ -93,7 +93,7 @@ async function main() {
       );
       ids[u.email] = rows[0].id;
     }
-    const teacherId = ids['teacher@verbatim.test'];
+    const teacherId = ids['teacher@cheatchecker.test'];
 
     const course = await client.query(
       'insert into courses (code, title, teacher_id) values ($1, $2, $3) returning id',
@@ -133,7 +133,7 @@ async function main() {
     );
     await client.query('commit');
     console.log(`Done. ${users.length} users, 1 course, 1 quiz (id ${quizId}) with ${questions.length} questions.`);
-    console.log(`Log in with teacher@verbatim.test / ${PASSWORD} or student1..6@verbatim.test / ${PASSWORD}`);
+    console.log(`Log in with teacher@cheatchecker.test / ${PASSWORD} or student1..6@cheatchecker.test / ${PASSWORD}`);
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;

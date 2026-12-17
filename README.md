@@ -1,4 +1,4 @@
-# Verbatim
+# Cheatchecker
 
 Online Quiz Platform with Automated Cheating Detection.
 Advance Database Systems lab project, UMT Lahore.
@@ -29,15 +29,15 @@ cp .env.example .env.local      # then fill DATABASE_URL and SESSION_SECRET
 
 Demo accounts (password `password123`):
 
-- teacher@verbatim.test
-- student1@verbatim.test to student6@verbatim.test
-- admin@verbatim.test (exam office: all quizzes and the full audit log)
+- teacher@cheatchecker.test
+- student1@cheatchecker.test to student6@cheatchecker.test
+- admin@cheatchecker.test (exam office: all quizzes and the full audit log)
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
-| `db/schema.sql` | 11 tables, extensions, indexes |
+| `db/schema.sql` | 12 tables, extensions, indexes |
 | `db/your_part.sql` | normalizing trigger (written by the team) |
 | `lib/queries.js` | the four graded queries (written by the team) |
 | `lib/data.js` | plain lookups and inserts |

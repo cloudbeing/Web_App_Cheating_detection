@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Verbatim',
-  description: 'Quizzes with automated copy detection. Advance Database Systems project, UMT Lahore.',
+  title: { default: 'Cheatchecker', template: '%s · Cheatchecker' },
+  description: 'Quizzes that catch copied answers. Advance Database Systems project, UMT Lahore.',
 };
 
 export default function RootLayout({ children }) {

@@ -3,7 +3,7 @@
 export default function ErrorPage({ error, reset }) {
   return (
     <main className="sheet">
-      <header className="sheet-head"><a href="/" className="brand">Verbatim</a></header>
+      <header className="sheet-head"><a href="/" className="brand">Cheatchecker</a></header>
       <h1>Something went wrong</h1>
       <p>{error?.message || 'The page could not be loaded.'}</p>
       {error?.digest && <p className="hint">Reference: {error.digest}</p>}

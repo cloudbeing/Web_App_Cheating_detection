@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function DetectButton({ quizId }) {
+export default function DetectButton({ quizId, disabled = false }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -27,11 +27,13 @@ export default function DetectButton({ quizId }) {
 
   return (
     <div className="actions">
-      <button type="button" className="btn" onClick={run} disabled={busy}>
-        {busy ? 'Comparing answers...' : 'Check for copying'}
+      <button type="button" className="btn" onClick={run} disabled={busy || disabled}>
+        {busy ? 'Comparing every pair…' : 'Check for copying'}
       </button>
-      {msg && <span className="ok">{msg}</span>}
-      {error && <span className="error">{error}</span>}
+      <span aria-live="polite">
+        {msg && <span className="ok">{msg}</span>}
+        {error && <span className="error">{error}</span>}
+      </span>
     </div>
   );
 }

@@ -1,17 +1,17 @@
 -- db/seed.sql: same demo data as scripts/seed.js, for the Supabase SQL Editor.
 -- All passwords are password123 (scrypt hash below). WARNING: empties all tables first.
 begin;
-truncate audit_log, flags, similarity_results, answers, attempts, options, questions, quizzes, enrollments, courses, users restart identity cascade;
+truncate appeals, audit_log, flags, similarity_results, answers, attempts, options, questions, quizzes, enrollments, courses, users restart identity cascade;
 insert into users (email, name, role, password_hash) values
-  ('teacher@verbatim.test', 'Sana Malik', 'teacher', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('admin@verbatim.test', 'Exam Office', 'admin', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('student1@verbatim.test', 'Ali Raza', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('student2@verbatim.test', 'Fatima Noor', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('student3@verbatim.test', 'Hamza Iqbal', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('student4@verbatim.test', 'Zainab Tariq', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('student5@verbatim.test', 'Usman Shah', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
-  ('student6@verbatim.test', 'Mariam Aslam', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c');
-insert into courses (code, title, teacher_id) select 'CS-3012', 'Advance Database Systems', id from users where email = 'teacher@verbatim.test';
+  ('teacher@cheatchecker.test', 'Sana Malik', 'teacher', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('admin@cheatchecker.test', 'Exam Office', 'admin', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('student1@cheatchecker.test', 'Ali Raza', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('student2@cheatchecker.test', 'Fatima Noor', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('student3@cheatchecker.test', 'Hamza Iqbal', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('student4@cheatchecker.test', 'Zainab Tariq', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('student5@cheatchecker.test', 'Usman Shah', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c'),
+  ('student6@cheatchecker.test', 'Mariam Aslam', 'student', 'scrypt$0702fe6a63a3d362194630ea3cee16b8$2b4cb5fc2110f0538a0ab12a68e53968623a01f63c6395e3c65532d5bcc979fc79c2e928389ef4604d3daf05d349d726d3d2581cf766baeab1ee6df780798c5c');
+insert into courses (code, title, teacher_id) select 'CS-3012', 'Advance Database Systems', id from users where email = 'teacher@cheatchecker.test';
 insert into enrollments (course_id, student_id) select c.id, u.id from courses c cross join users u where c.code = 'CS-3012' and u.role = 'student';
 insert into quizzes (course_id, title, description, similarity_threshold, time_limit_minutes, created_by) select c.id, 'Quiz 1: Transactions and indexing', 'Answer all six questions. Written answers in your own words.', 0.60, 20, c.teacher_id from courses c where c.code = 'CS-3012';
 insert into questions (quiz_id, position, kind, prompt, marks) select id, 1, 'mcq', 'Which isolation level prevents dirty reads but still allows non-repeatable reads?', 1 from quizzes where title = 'Quiz 1: Transactions and indexing';
