@@ -39,8 +39,8 @@ export default async function StudentQuizPage({ params }) {
           <p className="lead">{quiz.course_code} {quiz.course_title} · handed in</p>
         </div>
         <p>
-          Your multiple choice score is in the margin. Written answers are marked by your teacher, and all sheets
-          are compared for copying.
+          Your multiple choice score is shown above. Written answers are marked by your teacher, and every pair of students
+          is compared for copying.
         </p>
         <p><Link href="/student">Back to your quizzes</Link></p>
       </Sheet>
@@ -56,7 +56,7 @@ export default async function StudentQuizPage({ params }) {
       </p>
       {quiz.description && <p>{quiz.description}</p>}
       <p className="hint">
-        Name: {session.name}. Marks for each question are in the margin. Time on each question and leaving this page
+        Name: {session.name}. Marks for each question show beside it. Time on each question and leaving this page
         are recorded.
       </p>
       <AttemptForm

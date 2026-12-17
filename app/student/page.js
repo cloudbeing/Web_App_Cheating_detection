@@ -29,7 +29,7 @@ export default async function StudentHome() {
         {toDo.length === 0
           ? 'Nothing waiting for you right now.'
           : `${toDo.length} ${toDo.length === 1 ? 'quiz is' : 'quizzes are'} waiting for you.`}{' '}
-        Multiple choice marks appear in the margin once you hand in.
+        Your multiple choice mark shows here once you hand in.
       </p>
 
       {quizzes.length === 0 ? (

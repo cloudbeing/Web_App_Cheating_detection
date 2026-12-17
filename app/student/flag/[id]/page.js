@@ -30,7 +30,7 @@ export default async function StudentFlagPage({ params }) {
       </div>
 
       <p>
-        Your sheet and another student&apos;s scored {Math.round(flag.overall_score * 100)} out of 100 for
+        Your answers and another student&apos;s scored {Math.round(flag.overall_score * 100)} out of 100 for
         similarity. Written answers matched {Math.round(flag.text_similarity * 100)}%
         {flag.same_wrong_mcq > 0 &&
           `, and you picked the same wrong option in ${flag.same_wrong_mcq} multiple choice ${flag.same_wrong_mcq === 1 ? 'question' : 'questions'}`}
@@ -44,7 +44,7 @@ export default async function StudentFlagPage({ params }) {
           {flag.questions.map((q) => (
             <li key={q.question_id} className="compare-row">
               {q.similarity !== null && <span className="mark"><Circled value={q.similarity} /></span>}
-              <p className="prompt"><span className="qnum">{q.position}.</span> {q.prompt}</p>
+              <p className="prompt"><span className="qnum">{q.position}</span> {q.prompt}</p>
               <p className={q.kind === 'text' ? 'answer answer-text' : 'answer'}>
                 {q.same_wrong ? <mark className="hl">{q.my_answer}</mark> : q.my_answer || <span className="blank">No answer</span>}
               </p>
@@ -64,7 +64,7 @@ export default async function StudentFlagPage({ params }) {
             </p>
             <blockquote className="student-note">{flag.appeal_reason}</blockquote>
             {flag.appeal_response && <blockquote className="teacher-note">Teacher&apos;s reply: {flag.appeal_response}</blockquote>}
-            {flag.appeal_status === 'open' && <p className="hint">Your teacher will read it next to both answer sheets.</p>}
+            {flag.appeal_status === 'open' && <p className="hint">Your teacher will read it next to both sets of answers.</p>}
           </>
         ) : flag.status === 'confirmed' ? (
           <AppealForm flagId={flag.flag_id} />

@@ -21,7 +21,7 @@ export default async function AdminPage() {
         <ul className="ruled">
           {quizzes.map((q) => (
             <li key={q.id} className="row">
-              {q.pending_flags + q.open_appeals > 0 && <span className="mark">{q.pending_flags + q.open_appeals}</span>}
+              {q.pending_flags + q.open_appeals > 0 && <span className="mark mark-alert">{q.pending_flags + q.open_appeals}</span>}
               <Link href={`/teacher/quiz/${q.id}`} className="row-title">{q.title}</Link>
               <span className="meta">
                 {q.course_code} · {q.teacher_name} · {q.submitted} handed in · {q.confirmed_flags} confirmed

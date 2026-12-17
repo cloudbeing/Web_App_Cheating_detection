@@ -3,10 +3,10 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 const DEMO = [
-  { email: 'teacher@cheatchecker.test', who: 'Sana Malik', role: 'Teacher: runs quizzes, reviews flagged pairs' },
+  { email: 'teacher@cheatchecker.test', who: 'Sana Malik', role: 'Teacher' },
   { email: 'student1@cheatchecker.test', who: 'Ali Raza', role: 'Student' },
   { email: 'student2@cheatchecker.test', who: 'Fatima Noor', role: 'Student' },
-  { email: 'admin@cheatchecker.test', who: 'Exam Office', role: 'Admin: every quiz and the audit log' },
+  { email: 'admin@cheatchecker.test', who: 'Exam Office', role: 'Exam office' },
 ];
 
 export default function LoginForm() {
@@ -57,19 +57,20 @@ export default function LoginForm() {
         </label>
         {error && <p className="error" role="alert">{error}</p>}
         <div className="actions">
-          <button type="submit" className="btn" disabled={busy}>{busy ? 'Checking…' : 'Log in'}</button>
+          <button type="submit" className="btn btn-block" disabled={busy}>{busy ? 'Checking…' : 'Log in'}</button>
         </div>
       </form>
 
-      <section className="block demo" aria-labelledby="demo-h">
-        <h2 id="demo-h">Demo accounts</h2>
+      <section className="demo" aria-labelledby="demo-h">
+        <h3 id="demo-h">Demo accounts</h3>
         <p className="hint">Pick one to fill the form. The password for all of them is password123.</p>
-        <ul className="ruled">
+        <ul className="demo-list">
           {DEMO.map((d) => (
-            <li key={d.email} className="row">
-              <button type="button" className="row-button" onClick={() => pickDemo(d)}>
-                <span className="row-title">{d.who}</span>
-                <span className="meta">{d.role} · {d.email}</span>
+            <li key={d.email}>
+              <button type="button" className="demo-card" onClick={() => pickDemo(d)} aria-pressed={email === d.email}>
+                <span className="demo-name">{d.who}</span>
+                <span className="demo-role">{d.role}</span>
+                <span className="demo-email">{d.email}</span>
               </button>
             </li>
           ))}

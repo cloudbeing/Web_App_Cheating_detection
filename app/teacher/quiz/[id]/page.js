@@ -52,7 +52,7 @@ export default async function TeacherQuizPage({ params }) {
         <h2 id="pairs-h">
           Flagged pairs{' '}
           <span className="meta">
-            {pairs.length ? `${pendingCount} waiting of ${pairs.length}` : `${submitted.length} sheets to compare`}
+            {pairs.length ? `${pendingCount} waiting of ${pairs.length}` : `${submitted.length} handed in`}
           </span>
         </h2>
         <DetectButton quizId={quiz.id} disabled={submitted.length < 2} />
@@ -61,7 +61,7 @@ export default async function TeacherQuizPage({ params }) {
         ) : pairs.length === 0 ? (
           <p className="hint">
             {submitted.length < 2
-              ? 'At least two students must hand in before sheets can be compared.'
+              ? 'At least two students must hand in before answers can be compared.'
               : 'No pair is above the threshold yet. Run the check after more students hand in.'}
           </p>
         ) : (

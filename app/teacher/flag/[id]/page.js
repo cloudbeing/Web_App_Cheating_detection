@@ -89,7 +89,7 @@ export default async function FlagPage({ params }) {
               {q.similarity !== null && q.similarity !== undefined && (
                 <span className="mark"><Circled value={q.similarity} /></span>
               )}
-              <p className="prompt"><span className="qnum">{q.position}.</span> {q.prompt}</p>
+              <p className="prompt"><span className="qnum">{q.position}</span> {q.prompt}</p>
               <div className="columns">
                 {[
                   [q.answer_a, q.seconds_a, q.correct_a],

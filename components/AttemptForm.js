@@ -113,12 +113,12 @@ export default function AttemptForm({ attemptId, questions, timeLimitMinutes, st
               onFocusCapture={() => setActive(q.id)}
               onMouseDown={() => setActive(q.id)}
             >
-              <span className="mark mark-small" aria-label={`${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}`}>
-                {q.marks}
+              <span className="mark mark-small">
+                {q.marks} {q.marks === 1 ? 'mark' : 'marks'}
               </span>
               <fieldset className="plain">
                 <legend className="prompt">
-                  <span className="qnum">{q.position}.</span> {q.prompt}
+                  <span className="qnum">{q.position}</span> {q.prompt}
                 </legend>
                 {q.kind === 'mcq' ? (
                   <div className="options">
@@ -182,7 +182,7 @@ export default function AttemptForm({ attemptId, questions, timeLimitMinutes, st
           </div>
         ) : (
           <div className="actions">
-            <button type="submit" className="btn">Hand in sheet</button>
+            <button type="submit" className="btn">Hand in answers</button>
           </div>
         )}
       </div>

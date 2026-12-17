@@ -22,8 +22,8 @@ export default async function TeacherHome() {
     <Sheet session={session} links={TEACHER_LINKS}>
       <h1>Your quizzes</h1>
       <p className="lead">
-        {todo.length ? `You have ${todo.join(' and ')}.` : 'Nothing is waiting for your review.'} Red numbers in the
-        margin count what is waiting on each quiz.
+        {todo.length ? `You have ${todo.join(' and ')}.` : 'Nothing is waiting for your review.'} The number beside a quiz counts
+        what is waiting on it.
       </p>
 
       {courses.length === 0 && (
@@ -45,7 +45,7 @@ export default async function TeacherHome() {
                   const waiting = q.pending_flags + q.open_appeals;
                   return (
                     <li key={q.id} className="row">
-                      {waiting > 0 && <span className="mark">{waiting}</span>}
+                      {waiting > 0 && <span className="mark mark-alert">{waiting}</span>}
                       <Link href={`/teacher/quiz/${q.id}`} className="row-title">{q.title}</Link>
                       <span className="meta">
                         {q.submitted} handed in · flags at {Math.round(q.similarity_threshold * 100)}

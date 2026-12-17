@@ -1,8 +1,8 @@
 export default function Loading() {
   return (
-    <main className="sheet" aria-busy="true">
-      <header className="sheet-head"><span className="brand">Cheatchecker</span></header>
-      <p className="hint loading">Turning to the right page…</p>
+    <main className="bare-main solo" aria-busy="true">
+      <header className="solo-head"><span className="brand">Cheatchecker</span></header>
+      <p className="hint loading">Loading…</p>
     </main>
   );
 }
