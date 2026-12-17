@@ -50,7 +50,7 @@ Demo accounts (password `password123`):
 
 ## Deploying
 
-Live: https://verbatim-quiz.netlify.app (Netlify; Vercel works the same way)
+Live: https://cheatchecker-umt.netlify.app (Netlify; Vercel works the same way)
 
 Import the GitHub repo, keep the defaults (Next.js), and add the two environment
 variables `DATABASE_URL` and `SESSION_SECRET` before the first deploy.
