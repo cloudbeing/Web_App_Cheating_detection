@@ -142,3 +142,31 @@ The yellow highlighting of shared words is done in the page (JavaScript), not in
 5. "Check for copying": 3 pairs compared, 1 flagged (Ali and Fatima, text similarity 1.00, overall 0.85). Hamza's pairs scored 0.06.
 6. Running it again: 3 pairs, 0 new flags (no duplicates).
 7. The side-by-side page highlights the shared words. The teacher confirms, and the audit log records it.
+
+---
+
+## 6. Student challenge (appeal), new feature (`lib/appeals.js`, migration 002)
+
+**Why:** a confirmed copying decision affects a student's marks, so the student must be able to say "I did not copy" and the teacher must answer.
+
+**Table `appeals`** (12th table): `flag_id`, `student_id`, `reason`, `status` (`open` / `accepted` / `rejected`), `response`, `decided_by`, `decided_at`.
+- `UNIQUE (flag_id, student_id)`: each student can challenge a decision only once.
+- `CHECK (char_length(btrim(reason)) BETWEEN 20 AND 2000)`: no empty or one-word challenges, enforced by the database itself.
+- `CHECK ((status = 'open') = (decided_at IS NULL))`: an open challenge has no decision date, and a decided one must have one.
+- `ON DELETE CASCADE` on `flag_id`: if a flag is deleted, its challenges go too.
+
+**Who sees what:** `listStudentFlags` joins `attempts a ON a.id IN (s.attempt_a_id, s.attempt_b_id) AND a.student_id = $1`. A student only gets flags where one of the two attempts is theirs. The other student's name and answers are never selected, so privacy is kept by the query.
+
+**createAppeal (one transaction):**
+1. `SELECT ... FOR UPDATE OF f` locks the flag, so the teacher can't change it while the challenge is being saved. The join proves the student is in the pair.
+2. If the flag is not `confirmed`, refuse (you can only challenge a decision that was made).
+3. `INSERT ... ON CONFLICT (flag_id, student_id) DO NOTHING RETURNING id`. If no row comes back, the student already challenged.
+4. Write `audit_log`, then COMMIT.
+
+**decideAppeal (one transaction):**
+1. Lock the appeal (`FOR UPDATE OF ap`) and check `c.teacher_id = me` (or admin). This is role-based access inside the query.
+2. If it is not `open`, refuse, so it can't be decided twice.
+3. Update the appeal. If **accepted**, also update the flag to `dismissed` in the same transaction, so the appeal and the flag can never disagree.
+4. Write `audit_log`, then COMMIT.
+
+**Tested:** challenge before confirm is refused; a student not in the pair gets "not found"; a reason that is too short is refused; a second challenge is refused; a student can't decide their own challenge (403); accept clears the flag; deciding twice is refused; all steps appear in the audit log.

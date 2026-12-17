@@ -24,6 +24,7 @@ cp .env.example .env.local      # then fill DATABASE_URL and SESSION_SECRET
 ```
 
 1. In Supabase, open SQL Editor and run `db/schema.sql`, then `db/your_part.sql`.
+   (An existing database from before the rename: run `db/migrations/002_appeals_and_rename.sql` instead.)
 2. `npm run seed` creates the demo accounts and Quiz 1.
 3. `npm run dev` and open http://localhost:3000
 

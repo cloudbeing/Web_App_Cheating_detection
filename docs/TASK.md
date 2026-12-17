@@ -1,4 +1,4 @@
-# Lab task: Online Quiz Platform with Automated Cheating Detection
+# Lab task: Cheatchecker, Online Quiz Platform with Automated Cheating Detection
 
 Course: Advance Database Systems, UMT Lahore
 Team: Shameer (F2023266578), Noor ul Huda (F2023266591), Khadija Idrees (F2023266566), Muhammad Ramzan (F2024266485)
@@ -37,6 +37,13 @@ Database work (ours): the trigger in `db/your_part.sql`, and `runSimilarity` in 
 
 Database work (ours): `getFlaggedPairs` and `getPairComparison` in `lib/queries.js`.
 
+### 4. Student challenge (added on the teacher's request)
+- When the teacher confirms a copying decision, both students see it on their page (without the other student's name or answers).
+- A student can challenge it once, explaining how they wrote their answers.
+- The teacher accepts (the pair is cleared) or rejects (the decision stays), with a reply. Everything goes into the audit log.
+
+Database work: table `appeals` (db/migrations/002_appeals_and_rename.sql) and `lib/appeals.js`.
+
 ## Who writes what
 
 | Part | Written by | File |
@@ -57,7 +64,7 @@ The input and the exact return shape of each of our functions is written in the 
 1. [x] `npm install` and `npm run build` pass.
 2. [x] Create the Supabase project. Run `db/schema.sql` in the SQL Editor.
 3. [ ] Copy the Transaction pooler connection string (port 6543) into `.env.local` as `DATABASE_URL`, add `SESSION_SECRET`.
-4. [ ] `npm run seed`, then `npm run dev`. Log in as teacher@verbatim.test and student1@verbatim.test (password123).
+4. [ ] `npm run seed`, then `npm run dev`. Log in as teacher@cheatchecker.test and student1@cheatchecker.test (password123).
 5. [x] Push to GitHub. Import the repo in Netlify (https://verbatim-quiz.netlify.app), add `DATABASE_URL` and `SESSION_SECRET`, deploy.
 6. [x] Write the trigger in `db/your_part.sql`, run it in the SQL Editor.
 7. [x] Write `submitAttempt`. Test: hand in once works, second time says "Already submitted".
