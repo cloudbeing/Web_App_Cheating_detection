@@ -46,3 +46,14 @@ Date: 15 Dec 2026
 | 25. Motion | On load the 85 ring fills up, the shared words get highlighted one after another, and the card rises in. Switched off for users who turn on reduced motion | impeccable (motion rules) |
 | 26. Accessibility check | axe-core audit of the login page: no problems. Also fixed two problems it found earlier on the New quiz page (colour contrast of "wrong" tag and labels on option fields) | accessibility-engineering |
 | 27. Checks | Build, screenshots at laptop (1536x730), large (1920x1000) and phone (390) sizes, no console errors, design detector clean | No skill |
+
+## 22 Dec 2026: CS431L lab requirements (database folder, reports, analytics, RPC)
+
+| Step | What was done | Skill used |
+| --- | --- | --- |
+| 28. Read the lab PDF | Listed every requirement (file structure, SQL standards, joins, CTEs, views, functions, rpc, DB_README) | No skill |
+| 29. /database/ folder | Split the database into 01_schema (schemas audit + analytics, 5 ENUM types), 02_tables, 03_rules (named CHECK/UNIQUE), 04_queries_views (7 views), 05_logic (trigger, pair_score, quiz_pair_report, run_detection), 06_seed (demo story with 5 hand-ins). Old db/ folder removed | No skill |
+| 30. Reports and Analytics pages | New pages that read the views and the table function; each section names its SQL object | No skill (same design system as before) |
+| 31. supabase.rpc() | Copy check now calls the PL/pgSQL function run_detection with supabase.rpc() (pg fallback when keys are not set) | No skill |
+| 32. Tests | Ran 01 to 06 on a brand new local database, ran detection (10 pairs, 3 flagged, one group of 3), full confirm → challenge → accept flow, screenshots, no console errors | No skill |
+| 33. DB_README.md | Run order and a table mapping each requirement to file, object and page | No skill |

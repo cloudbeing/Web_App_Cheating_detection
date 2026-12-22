@@ -23,23 +23,25 @@ npm install
 cp .env.example .env.local      # then fill DATABASE_URL and SESSION_SECRET
 ```
 
-1. In Supabase, open SQL Editor and run `db/schema.sql`, then `db/your_part.sql`.
-   (An existing database from before the rename: run `db/migrations/002_appeals_and_rename.sql` instead.)
-2. `npm run seed` creates the demo accounts and Quiz 1.
-3. `npm run dev` and open http://localhost:3000
+1. On an empty database, run the files in `database/` in order: `01_schema.sql` to `06_seed.sql`
+   (Supabase: the six saved queries in the SQL Editor; locally: `npm run db:setup`).
+   Run order and the lab requirement map are in [DB_README.md](DB_README.md).
+2. `npm run dev` and open http://localhost:3000
 
 Demo accounts (password `password123`):
 
 - teacher@cheatchecker.test
-- student1@cheatchecker.test to student6@cheatchecker.test
+- student1@cheatchecker.test to student7@cheatchecker.test
 - admin@cheatchecker.test (exam office: all quizzes and the full audit log)
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
-| `db/schema.sql` | 12 tables, extensions, indexes |
-| `db/your_part.sql` | normalizing trigger (written by the team) |
+| `database/01_schema.sql` ... `06_seed.sql` | schemas, ENUM types, tables, rules, views, PL/pgSQL, demo data |
+| `DB_README.md` | SQL run order and where each lab requirement lives |
+| `lib/reports.js`, `app/reports`, `app/analytics` | Reports and Analytics pages (read the SQL views) |
+| `lib/supabase.js` | Supabase client for `supabase.rpc('run_detection')` |
 | `lib/queries.js` | the four graded queries (written by the team) |
 | `lib/data.js` | plain lookups and inserts |
 | `lib/db.js` | pg pool for the Supabase pooler |

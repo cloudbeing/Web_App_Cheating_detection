@@ -28,7 +28,7 @@ Database work (ours): `submitAttempt` in `lib/queries.js`.
   - fuzzy text similarity with `pg_trgm` `similarity()` and `fuzzystrmatch` `levenshtein()`.
 - Pairs at or above the teacher's threshold are flagged.
 
-Database work (ours): the trigger in `db/your_part.sql`, and `runSimilarity` in `lib/queries.js`.
+Database work (ours): the trigger in `database/05_logic.sql` (trigger `answers_normalize`), and `runSimilarity` in `lib/queries.js`.
 
 ### 3. Teacher review dashboard and audit
 - Flagged pairs shown side by side with score and timing; shared words highlighted.
@@ -42,14 +42,14 @@ Database work (ours): `getFlaggedPairs` and `getPairComparison` in `lib/queries.
 - A student can challenge it once, explaining how they wrote their answers.
 - The teacher accepts (the pair is cleared) or rejects (the decision stays), with a reply. Everything goes into the audit log.
 
-Database work: table `appeals` (db/migrations/002_appeals_and_rename.sql) and `lib/appeals.js`.
+Database work: table `appeals` (database/02_tables.sql) and `lib/appeals.js`.
 
 ## Who writes what
 
 | Part | Written by | File |
 | --- | --- | --- |
-| Tables, keys, indexes, extensions | Generated, reviewed by us | `db/schema.sql` |
-| Normalizing trigger | Us | `db/your_part.sql` |
+| Tables, keys, indexes, extensions | Generated, reviewed by us | `database/01_schema.sql` to `03_rules.sql` |
+| Normalizing trigger | Us | `database/05_logic.sql` (trigger `answers_normalize`) |
 | Submit transaction | Us | `lib/queries.js` `submitAttempt` |
 | Pairwise similarity + flags | Us | `lib/queries.js` `runSimilarity` |
 | Flagged pairs list | Us | `lib/queries.js` `getFlaggedPairs` |
@@ -62,11 +62,11 @@ The input and the exact return shape of each of our functions is written in the 
 ## Work steps
 
 1. [x] `npm install` and `npm run build` pass.
-2. [x] Create the Supabase project. Run `db/schema.sql` in the SQL Editor.
+2. [x] Create the Supabase project. Run `database/01_schema.sql` to `03_rules.sql` in the SQL Editor.
 3. [ ] Copy the Transaction pooler connection string (port 6543) into `.env.local` as `DATABASE_URL`, add `SESSION_SECRET`.
-4. [ ] `npm run seed`, then `npm run dev`. Log in as teacher@cheatchecker.test and student1@cheatchecker.test (password123).
+4. [ ] `npm run db:setup`, then `npm run dev`. Log in as teacher@cheatchecker.test and student1@cheatchecker.test (password123).
 5. [x] Push to GitHub. Import the repo in Netlify (https://cheatchecker-umt.netlify.app), add `DATABASE_URL` and `SESSION_SECRET`, deploy.
-6. [x] Write the trigger in `db/your_part.sql`, run it in the SQL Editor.
+6. [x] Write the trigger in `database/05_logic.sql` (trigger `answers_normalize`), run it in the SQL Editor.
 7. [x] Write `submitAttempt`. Test: hand in once works, second time says "Already submitted".
 8. [x] Write `runSimilarity`. Test: "Check for copying" shows pairs checked and flagged.
 9. [x] Write `getFlaggedPairs` and `getPairComparison`. Test: the flagged list and the side by side page.

@@ -4,7 +4,7 @@ Simple explanations of every query, in the order the data flows.
 
 ---
 
-## 1. Normalizing trigger (`db/your_part.sql`)
+## 1. Normalizing trigger (`database/05_logic.sql` (trigger `answers_normalize`))
 
 **What it does:** every time a row is inserted into `answers` (or `answer_text` is changed), it saves a cleaned copy in `normalized_text`.
 
@@ -66,7 +66,9 @@ Simple explanations of every query, in the order the data flows.
 
 ---
 
-## 3. `runSimilarity`: Feature 2 (`lib/queries.js`)
+## 3. Copy check: Feature 2 (`public.run_detection` in `database/05_logic.sql`)
+
+> Update (22 Dec): this SQL moved from `lib/queries.js` into the PL/pgSQL function `run_detection()`. The steps below are the same; the app now calls it with `supabase.rpc('run_detection')`. The score formula is the scalar function `pair_score()`.
 
 **Goal:** compare every pair of submitted attempts, store a score for each pair, and flag pairs above the teacher's threshold.
 

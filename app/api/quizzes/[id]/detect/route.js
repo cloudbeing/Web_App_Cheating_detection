@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { apiRole, toId } from '@/lib/auth';
-import { getQuizForStaff, logAudit } from '@/lib/data';
+import { getQuizForStaff } from '@/lib/data';
 import { runSimilarity } from '@/lib/queries';
 import { errorResponse, badRequest } from '@/lib/http';
 
@@ -14,14 +14,8 @@ export async function POST(req, { params }) {
     const quiz = await getQuizForStaff(quizId, session);
     if (!quiz) return NextResponse.json({ error: 'Quiz not found.' }, { status: 404 });
 
-    const result = await runSimilarity(quizId);
-    await logAudit({
-      actorId: session.uid,
-      action: 'run_detection',
-      entity: 'quiz',
-      entityId: quizId,
-      details: { ...result, threshold: quiz.similarity_threshold },
-    });
+    // supabase.rpc('run_detection') : see lib/queries.js and database/05_logic.sql
+    const result = await runSimilarity(quizId, session.uid);
     return NextResponse.json(result);
   } catch (err) {
     return errorResponse(err);
