@@ -62,3 +62,23 @@ alter table public.appeals
   add constraint appeals_one_per_student  unique (flag_id, student_id),
   add constraint appeals_reason_length    check (char_length(btrim(reason)) between 20 and 2000),
   add constraint appeals_decided_has_time check ((status = 'open') = (decided_at is null));
+
+-- ---------------------------------------------------------------------
+-- Row Level Security: access rule for Supabase's public API.
+-- RLS is on with no policies, so the anon and authenticated keys cannot
+-- read or change any row (users.password_hash stays private). The app
+-- connects as the database owner / service_role, which bypass RLS, and
+-- does its own role checks in code and inside run_detection().
+-- ---------------------------------------------------------------------
+alter table public.users              enable row level security;
+alter table public.courses            enable row level security;
+alter table public.enrollments        enable row level security;
+alter table public.quizzes            enable row level security;
+alter table public.questions          enable row level security;
+alter table public.options            enable row level security;
+alter table public.attempts           enable row level security;
+alter table public.answers            enable row level security;
+alter table public.similarity_results enable row level security;
+alter table public.flags              enable row level security;
+alter table public.appeals            enable row level security;
+alter table audit.audit_log           enable row level security;
