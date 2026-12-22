@@ -57,3 +57,7 @@ Date: 15 Dec 2026
 | 31. supabase.rpc() | Copy check now calls the PL/pgSQL function run_detection with supabase.rpc() (pg fallback when keys are not set) | No skill |
 | 32. Tests | Ran 01 to 06 on a brand new local database, ran detection (10 pairs, 3 flagged, one group of 3), full confirm → challenge → accept flow, screenshots, no console errors | No skill |
 | 33. DB_README.md | Run order and a table mapping each requirement to file, object and page | No skill |
+| 34. Row Level Security | Supabase warned that the tables had no RLS. Added `enable row level security` for all 12 tables to 03_rules.sql (no policies, so the public anon key can read nothing; the app is not affected). Re-tested 01 to 06 on a fresh local database | No skill |
+| 35. Load into live Supabase | In the Supabase SQL Editor: dropped the old tables, ran 01 to 06 in order (all "Success"), then a check query: 9 users, 30 answers, 7 views, 3 functions, RLS on 12 tables | built-in-browser |
+| 36. Saved queries | Saved each file as a named query in the SQL Editor: 01_schema.sql to 06_seed.sql, plus 07_check.sql (the check query) | built-in-browser |
+| 37. Deploy and live check | Pushed to GitHub main, Netlify deployed. On the live site: teacher login works, Reports and Analytics load, Check for copying gives 10 pairs / 3 flagged, Analytics shows the copy group Ali, Fatima, Usman | built-in-browser |

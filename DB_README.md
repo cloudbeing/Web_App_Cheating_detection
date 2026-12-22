@@ -11,7 +11,7 @@ Run on an **empty** database, top to bottom:
 | --- | --- | --- |
 | 1 | `database/01_schema.sql` | extensions `pg_trgm`, `fuzzystrmatch`; schemas `audit`, `analytics`; ENUM types `user_role`, `question_kind`, `attempt_status`, `flag_status`, `appeal_status` |
 | 2 | `database/02_tables.sql` | 12 tables (11 in `public`, `audit.audit_log`) with PK, FK + ON DELETE, NOT NULL, DEFAULT, and indexes |
-| 3 | `database/03_rules.sql` | named CHECK and UNIQUE constraints (and the composite FK that checks an answer's option belongs to its question) |
+| 3 | `database/03_rules.sql` | named CHECK and UNIQUE constraints (and the composite FK that checks an answer's option belongs to its question), plus Row Level Security on every table |
 | 4 | `database/04_queries_views.sql` | 7 views in `analytics` |
 | 5 | `database/05_logic.sql` | trigger + 3 PL/pgSQL functions |
 | 6 | `database/06_seed.sql` | demo data only (9 users, 1 course, 2 quizzes, 5 hand-ins) |
@@ -25,6 +25,7 @@ Locally: `npm run db:setup` runs the six files in order on `DATABASE_URL`.
 | Custom schemas, extensions, ENUM | 01_schema.sql | schemas `audit`, `analytics`; 5 ENUM types | used by every table |
 | PK, FK with ON DELETE, NOT NULL, DEFAULT | 02_tables.sql | all 12 tables (e.g. `courses.teacher_id ... on delete restrict`, `attempts.quiz_id ... on delete cascade`, `flags.reviewed_by ... on delete set null`) | whole app |
 | Named CHECK constraints | 03_rules.sql | e.g. `quizzes_threshold_range`, `attempts_submitted_has_time`, `appeals_reason_length`, `similarity_pair_ordered` | errors shown on New quiz, hand-in and challenge forms |
+| Row Level Security | 03_rules.sql | RLS on for all 12 tables, no policies, so Supabase's public anon key can read nothing (password hashes stay private). The app connects as owner / service_role | nothing visible; it blocks outside access |
 | Named UNIQUE constraints | 03_rules.sql | e.g. `users_email_unique`, `attempts_one_per_student`, `flags_one_per_pair`, `appeals_one_per_student` | "Already submitted", "already challenged" messages |
 | INNER JOIN + LEFT JOIN, GROUP BY, COALESCE | 04_queries_views.sql | `analytics.v_quiz_overview` | Reports → Quiz overview |
 | LEFT JOIN + COALESCE (NULL handling) | 04_queries_views.sql | `analytics.v_student_results` | Reports → Student results ("not started", score 0) |
