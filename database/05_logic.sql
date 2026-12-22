@@ -109,9 +109,15 @@ $$;
 -- All steps are one transaction: if any step fails, nothing is saved.
 -- Returns {"pairsChecked": n, "pairsFlagged": n}.
 -- ---------------------------------------------------------------------
+-- SECURITY DEFINER: runs with the owner's rights, so the API role that
+-- calls it (service_role) needs only EXECUTE, not rights on every table.
+-- The function does its own permission check (step 1), and search_path
+-- is fixed so nobody can swap in a fake table or function.
 create function public.run_detection(p_quiz_id integer, p_actor_id integer)
 returns jsonb
 language plpgsql
+security definer
+set search_path = public, extensions, pg_temp
 as $$
 declare
   v_role     public.user_role;

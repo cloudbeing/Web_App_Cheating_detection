@@ -61,3 +61,5 @@ Date: 15 Dec 2026
 | 35. Load into live Supabase | In the Supabase SQL Editor: dropped the old tables, ran 01 to 06 in order (all "Success"), then a check query: 9 users, 30 answers, 7 views, 3 functions, RLS on 12 tables | built-in-browser |
 | 36. Saved queries | Saved each file as a named query in the SQL Editor: 01_schema.sql to 06_seed.sql, plus 07_check.sql (the check query) | built-in-browser |
 | 37. Deploy and live check | Pushed to GitHub main, Netlify deployed. On the live site: teacher login works, Reports and Analytics load, Check for copying gives 10 pairs / 3 flagged, Analytics shows the copy group Ali, Fatima, Usman | built-in-browser |
+| 38. Netlify keys | Opened Supabase API Keys and Netlify env/deploys pages in the built-in browser, added SUPABASE_URL, filled in the SUPABASE_SECRET_KEY form (user pasted the key) | built-in-browser |
+| 39. rpc permission fix | run_detection is now SECURITY DEFINER with a fixed search_path, so the Supabase secret key only needs EXECUTE on it (tested locally as a role with no table rights, applied live with ALTER FUNCTION) | No skill |
