@@ -62,20 +62,27 @@ export default function LoginForm() {
       </form>
 
       <section className="demo" aria-labelledby="demo-h">
-        <h3 id="demo-h">Demo accounts</h3>
-        <p className="hint">Pick one to fill the form. The password for all of them is password123.</p>
+        <h3 id="demo-h">Try a demo account</h3>
         <ul className="demo-list">
           {DEMO.map((d) => (
             <li key={d.email}>
-              <button type="button" className="demo-card" onClick={() => pickDemo(d)} aria-pressed={email === d.email}>
-                <span className="demo-name">{d.who}</span>
-                <span className="demo-role">{d.role}</span>
-                <span className="demo-email">{d.email}</span>
+              <button
+                type="button"
+                className="demo-card"
+                onClick={() => pickDemo(d)}
+                aria-pressed={email === d.email}
+                title={d.email}
+              >
+                <span className="demo-avatar" aria-hidden="true">{d.who.split(' ').map((w) => w[0]).join('')}</span>
+                <span className="demo-text">
+                  <span className="demo-name">{d.who}</span>
+                  <span className="demo-role">{d.role}</span>
+                </span>
               </button>
             </li>
           ))}
         </ul>
-        <p className="hint">Students 3 to 6 are student3@cheatchecker.test to student6@cheatchecker.test.</p>
+        <p className="hint demo-note">Password for every demo account: <strong>password123</strong>. Students 3 to 6 log in as student3@ to student6@cheatchecker.test.</p>
       </section>
     </>
   );

@@ -95,16 +95,16 @@ export default function QuizForm({ courses }) {
             {q.kind === 'mcq' && (
               <div className="options">
                 {q.options.map((o, k) => (
-                  <label key={k} className="option option-edit">
+                  <div key={k} className="option option-edit">
                     <input
                       type="radio"
                       name={`correct${i}`}
                       checked={q.correct === k}
                       onChange={() => setQ(i, { correct: k })}
-                      title="Correct option"
+                      aria-label={`Option ${k + 1} is the correct answer`}
                     />
-                    <input value={o} placeholder={`Option ${k + 1}`} onChange={(e) => setOpt(i, k, e.target.value)} />
-                  </label>
+                    <input value={o} placeholder={`Option ${k + 1}`} aria-label={`Question ${i + 1}, option ${k + 1}`} onChange={(e) => setOpt(i, k, e.target.value)} />
+                  </div>
                 ))}
                 <p className="hint">Tick the circle next to the correct option.</p>
               </div>

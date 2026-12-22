@@ -36,3 +36,13 @@ Date: 15 Dec 2026
 | 20. Local check | Build, Playwright screenshots of 7 pages on desktop and phone, no console errors | No skill |
 | 21. New address | Renamed the Netlify project. "cheatchecker" was already taken by someone else on Netlify, so the address is https://cheatchecker-umt.netlify.app (old verbatim-quiz link no longer works) | built-in-browser |
 | 22. Live check | Opened the new address, logged in as the teacher demo account, quiz list loads | built-in-browser |
+
+## 22 Dec 2026: front (login) page redesign
+
+| Step | What was done | Skill used |
+| --- | --- | --- |
+| 23. UX review of the login page | Checked the live page on a laptop screen: it scrolled, demo accounts were cut off, headline too big. Applied rules: fit one screen, keep focus visible, hover effects only on mouse devices, reduced motion respected | ui-ux-pro-max |
+| 24. Login page redesign | Whole page now fits one screen (sizes scale with screen height). Login form in a white card ("Welcome back"), demo accounts as compact buttons with initials, headline with a yellow highlight on "compared.", faint dot-grid background, a 3-step "how it works" strip (hand in, PostgreSQL compares, teacher decides). On phones the form comes first | impeccable |
+| 25. Motion | On load the 85 ring fills up, the shared words get highlighted one after another, and the card rises in. Switched off for users who turn on reduced motion | impeccable (motion rules) |
+| 26. Accessibility check | axe-core audit of the login page: no problems. Also fixed two problems it found earlier on the New quiz page (colour contrast of "wrong" tag and labels on option fields) | accessibility-engineering |
+| 27. Checks | Build, screenshots at laptop (1536x730), large (1920x1000) and phone (390) sizes, no console errors, design detector clean | No skill |
